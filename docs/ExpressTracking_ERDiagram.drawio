@@ -1,0 +1,54 @@
+<mxfile host="app.diagrams.net" agent="Codex">
+  <diagram id="ExpressTrackingERDiagram" name="数据ER图">
+    <mxGraphModel dx="1084" dy="664" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="shipment" parent="1" style="swimlane;html=1;whiteSpace=wrap;rounded=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontSize=14;fontStyle=1;startSize=38;arcSize=12;" value="Shipments（快递主表）" vertex="1">
+          <mxGeometry height="290" width="300" x="80" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="shipmentFields" parent="shipment" style="text;html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=14;fontColor=#1E293B;align=left;verticalAlign=top;spacing=12;" value="PK  Id : int&#xa;UK  TrackingNumber : string(32)&#xa;SenderName : string(64)&#xa;SenderPhone : string(32)&#xa;ReceiverName : string(64)&#xa;ReceiverPhone : string(32)&#xa;Origin : string(128)&#xa;Destination : string(128)&#xa;CurrentLocation : string(128)&#xa;Remark : string(256)&#xa;Status : int / ShipmentStatus&#xa;CreatedAt : DateTime&#xa;LastUpdatedAt : DateTime" vertex="1">
+          <mxGeometry height="245" width="240" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="node" parent="1" style="swimlane;html=1;whiteSpace=wrap;rounded=1;fillColor=#F0FDF4;strokeColor=#16A34A;fontSize=14;fontStyle=1;startSize=38;arcSize=12;" value="ShipmentNodes（物流节点表）" vertex="1">
+          <mxGeometry height="182" width="260" x="680" y="348" as="geometry" />
+        </mxCell>
+        <mxCell id="nodeFields" parent="node" style="text;html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=14;fontColor=#1E293B;align=left;verticalAlign=top;spacing=12;" value="PK  Id : int&#xa;FK  ShipmentId : int&#xa;Sequence : int&#xa;NodeName : string(128)&#xa;Detail : string(256)&#xa;OperatorName : string(64)&#xa;NodeTime : DateTime" vertex="1">
+          <mxGeometry height="125" width="220" x="10" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="record" parent="1" style="swimlane;html=1;whiteSpace=wrap;rounded=1;fillColor=#FFF7ED;strokeColor=#EA580C;fontSize=14;fontStyle=1;startSize=38;arcSize=12;" value="TrackingRecords（操作记录表）" vertex="1">
+          <mxGeometry height="170" width="260" x="680" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="recordFields" parent="record" style="text;html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=14;fontColor=#1E293B;align=left;verticalAlign=top;spacing=12;" value="PK  Id : int&#xa;FK  ShipmentId : int&#xa;RecordType : string(64)&#xa;Content : string(256)&#xa;CreatedAt : DateTime" vertex="1">
+          <mxGeometry height="105" width="180" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="enumBox" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontSize=14;align=left;verticalAlign=top;spacing=12;" value="ShipmentStatus（状态枚举）&#xa;Registered：已录入&#xa;InTransit：运输中&#xa;Arrived：已到站&#xa;Delivered：已签收&#xa;Exception：异常" vertex="1">
+          <mxGeometry height="130" width="300" x="80" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontSize=14;fontColor=#334155;align=center;spacing=8;" value="关系说明：一个快递单对应多个物流节点和多条操作记录；删除快递主表记录时，节点表和记录表按 EF Core 配置级联删除。" vertex="1">
+          <mxGeometry height="45" width="530" x="410" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="edgeShipmentNode" edge="1" parent="1" source="shipment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=2;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=14;fontColor=#166534;" target="node" value="1 : N&#xa;Shipments.Id -&amp;gt; ShipmentNodes.ShipmentId&#xa;Cascade Delete">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="360" />
+              <mxPoint x="520" y="451" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeShipmentRecord" edge="1" parent="1" source="shipment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=14;fontColor=#9A3412;" target="record" value="1 : N&#xa;Shipments.Id -&amp;gt; TrackingRecords.ShipmentId&#xa;Cascade Delete">
+          <mxGeometry relative="1" x="-0.0456" y="-25" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="430" y="225" />
+              <mxPoint x="430" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeStatus" edge="1" parent="1" source="shipment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=2;dashed=1;endArrow=open;fontSize=14;fontColor=#475569;" target="enumBox" value="Status 使用 int 存储">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

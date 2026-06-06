@@ -1,0 +1,117 @@
+<mxfile host="app.diagrams.net" agent="Codex">
+  <diagram id="ExpressTrackingArchitecture" name="System Architecture">
+    <mxGraphModel dx="1373" dy="841" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=26;fontStyle=1;fontColor=#17233F;align=center;verticalAlign=middle;" value="快递物流跟踪系统架构图" vertex="1">
+          <mxGeometry height="50" width="560" x="340" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="clientGroup" parent="1" style="swimlane;html=1;whiteSpace=wrap;rounded=1;fillColor=#F6F9FC;strokeColor=#8EA4C2;fontSize=16;fontStyle=1;startSize=36;" value="客户端层&#xa;ExpressTracking.Client" vertex="1">
+          <mxGeometry height="500" width="310" x="100" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="login" parent="clientGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8C6D9;fontSize=13;" value="LoginForm&#xa;登录、用户名密码校验、角色选择" vertex="1">
+          <mxGeometry height="75" width="250" x="30" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="mainForm" parent="clientGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8C6D9;fontSize=13;" value="MainForm&#xa;快递录入、节点更新、用户查询、物流记录" vertex="1">
+          <mxGeometry height="90" width="250" x="30" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="tcpClient" parent="clientGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#5D9CEC;fontSize=13;" value="TrackingTcpClient&#xa;TcpClient 连接、发送 JSON 请求、解析响应" vertex="1">
+          <mxGeometry height="85" width="250" x="30" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="session" parent="clientGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#E5A84B;fontSize=13;" value="SessionInfo / OperatorRole&#xa;会话信息与权限控制" vertex="1">
+          <mxGeometry height="70" width="250" x="30" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="edgeLoginMain" edge="1" parent="clientGroup" source="login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;" target="mainForm" value="登录成功">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edgeMainTcp" edge="1" parent="clientGroup" source="mainForm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;" target="tcpClient" value="发送请求">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="protocolGroup" parent="1" style="swimlane;html=1;whiteSpace=wrap;rounded=1;fillColor=#F8FAFF;strokeColor=#8EA4C2;fontSize=16;fontStyle=1;startSize=36;arcSize=32;" value="通信协议层&#xa;ExpressTracking.Shared" vertex="1">
+          <mxGeometry height="250" width="300" x="490" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="request" parent="protocolGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8C6D9;fontSize=13;" value="RequestEnvelope&#xa;Action / Role / Payload" vertex="1">
+          <mxGeometry height="70" width="230" x="35" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="response" parent="protocolGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8C6D9;fontSize=13;" value="ResponseEnvelope&#xa;Success / Message / Payload" vertex="1">
+          <mxGeometry height="70" width="230" x="35" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="network" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#3278D7;fontSize=14;fontStyle=1;" value="TCP 通信&#xa;127.0.0.1:9000&#xa;JSON 行协议" vertex="1">
+          <mxGeometry height="70" width="240" x="510" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="serverGroup" parent="1" style="swimlane;html=1;whiteSpace=wrap;rounded=1;fillColor=#F6F9FC;strokeColor=#8EA4C2;fontSize=16;fontStyle=1;startSize=36;" value="服务端层&#xa;ExpressTracking.Server" vertex="1">
+          <mxGeometry height="600" width="330" x="880" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="listener" parent="serverGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#5D9CEC;fontSize=13;" value="TcpTrackingServer&#xa;TcpListener 监听客户端连接" vertex="1">
+          <mxGeometry height="75" width="260" x="35" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="dispatch" parent="serverGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8C6D9;fontSize=13;" value="请求分发&#xa;CreateShipment / UpdateNode / QueryShipment / ListRecords / Dashboard" vertex="1">
+          <mxGeometry height="95" width="260" x="35" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" parent="serverGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#E5A84B;fontSize=13;" value="TrackingRepository&#xa;业务处理与数据访问调用" vertex="1">
+          <mxGeometry height="80" width="260" x="35" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="bootstrap" parent="serverGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8C6D9;fontSize=13;" value="DatabaseBootstrapper&#xa;数据库创建与演示数据初始化" vertex="1">
+          <mxGeometry height="70" width="260" x="35" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="edgeListenerDispatch" edge="1" parent="serverGroup" source="listener" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;" target="dispatch" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edgeDispatchRepo" edge="1" parent="serverGroup" source="dispatch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;" target="repo" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dataGroup" parent="1" style="swimlane;html=1;whiteSpace=wrap;rounded=1;fillColor=#F8FAFF;strokeColor=#8EA4C2;fontSize=16;fontStyle=1;startSize=36;" value="数据访问层&#xa;ExpressTracking.Data" vertex="1">
+          <mxGeometry height="170" width="330" x="475" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="dbContext" parent="dataGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8C6D9;fontSize=13;" value="TrackingDbContext&#xa;EF Core DbContext" vertex="1">
+          <mxGeometry height="75" width="125" x="35" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="entities" parent="dataGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8C6D9;fontSize=13;" value="实体模型&#xa;Shipment / ShipmentNode / TrackingRecord" vertex="1">
+          <mxGeometry height="75" width="140" x="180" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite" parent="1" style="shape=cylinder3d;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#EAF7EA;strokeColor=#5FA75F;fontSize=14;fontStyle=1;" value="SQLite 数据库 express_tracking.db" vertex="1">
+          <mxGeometry height="90" width="310" x="100" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="edgeClientProtocol" edge="1" parent="1" source="tcpClient" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3278D7;strokeWidth=2;endArrow=block;" target="request" value="JSON 请求 / 响应">
+          <mxGeometry relative="1" x="-0.0483" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="450" y="443" />
+              <mxPoint x="450" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeProtocolNetwork" edge="1" parent="1" source="protocolGroup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3278D7;strokeWidth=2;endArrow=block;" target="network" value="TCP">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="465" />
+              <mxPoint x="690" y="465" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeNetworkServer" edge="1" parent="1" source="network" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3278D7;strokeWidth=2;endArrow=block;" target="listener" value="请求到达服务端">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="840" y="470" />
+              <mxPoint x="840" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeRepoData" edge="1" parent="1" source="repo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D28A22;strokeWidth=2;endArrow=block;" target="dbContext" value="EF Core">
+          <mxGeometry relative="1" x="-0.3877" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="860" y="520" />
+              <mxPoint x="860" y="750" />
+              <mxPoint x="573" y="750" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edgeDataDb" edge="1" parent="1" source="dbContext" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5FA75F;strokeWidth=2;endArrow=block;" target="sqlite" value="读写">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

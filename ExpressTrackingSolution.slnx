@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ExpressTracking.Client/ExpressTracking.Client.csproj" />
+  <Project Path="ExpressTracking.Data/ExpressTracking.Data.csproj" />
+  <Project Path="ExpressTracking.Server/ExpressTracking.Server.csproj" />
+  <Project Path="ExpressTracking.Shared/ExpressTracking.Shared.csproj" />
+</Solution>
